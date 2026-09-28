@@ -180,8 +180,7 @@ public final class RoofsRegistryNode extends SplitPane {
         // NODE INITIALIZATION
         //-----------------------------------------------------------------------------------------
 
-        // Loading some roof by performing a search with the search term in searchStringTextField after the node is
-        // fully loaded, meaning that the map is loaded
+        // Loading some roof by performing a search with the searchStringTextField default value
         map.loadedProperty().addListener(
                 (obs, oldState, newState) -> {
                     if (newState) {
