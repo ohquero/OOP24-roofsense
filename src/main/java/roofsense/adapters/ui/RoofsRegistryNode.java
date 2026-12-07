@@ -2,6 +2,7 @@ package roofsense.adapters.ui;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import io.avaje.inject.Prototype;
+import jakarta.inject.Inject;
 import javafx.animation.PauseTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.geometry.Pos;
@@ -43,9 +44,22 @@ public final class RoofsRegistryNode extends SplitPane {
      *
      * @param manager the use case for managing {@link Roof} entities.
      */
+    @Inject
     @SuppressFBWarnings(value = "EI2", justification = "RoofsManager is effectively immutable")
     public RoofsRegistryNode(final RoofsManager manager) {
+        this(manager, new LeafletMap());
+    }
+
+    /**
+     * Constructor with explicit map instance. Must be used only for test purposes.
+     *
+     * @param manager the use case for managing {@link Roof} entities.
+     * @param map the map node displaying the search results.
+     */
+    @SuppressFBWarnings(value = "EI2", justification = "RoofsManager is effectively immutable")
+    RoofsRegistryNode(final RoofsManager manager, final LeafletMap map) {
         this.manager = Objects.requireNonNull(manager);
+        this.map = Objects.requireNonNull(map, "map must not be null");
 
         //-----------------------------------------------------------------------------------------
         // NODE LAYOUT
@@ -104,7 +118,6 @@ public final class RoofsRegistryNode extends SplitPane {
         leftPane.getChildren().add(buttonsContainer);
 
         // Roofs satellite map
-        map = new LeafletMap();
         map.prefWidthProperty().bind(rightPane.widthProperty());
         map.prefHeightProperty().bind(leftPane.heightProperty());
 
